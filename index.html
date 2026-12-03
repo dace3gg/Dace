@@ -12,7 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -332,7 +332,6 @@
             color: #fff;
             font-family: inherit;
             font-size: 1rem;
-            box-sizing: border-box;
         }
 
         .submit-btn {
@@ -387,7 +386,7 @@
       "name": "Joseph Kwabena Djaba",
       "alternateName": "Dace3g",
       "image": "https://i.postimg.cc/J4dwwQYJ/IMG-0059.png",
-      "jobTitle": "Writer, Actor, Indie Filmmaker, Podcaster, StoryTeller",
+      "jobTitle": "Writer, Indie Filmmaker, Podcaster, StoryTeller",
       "url": "https://dace3g.space",
       "sameAs": [
         "https://youtube.com/@dace3g",
@@ -411,12 +410,11 @@
         <div class="overlay"></div>
 
         <nav class="floating-nav">
-            <a onclick="openPage('3giiiis')" class="nav-link">3giiiis</a>
+            <a onclick="openPage('videos')" class="nav-link">Videos</a>
+            <a onclick="openPage('stories')" class="nav-link">Stories</a>
+            <a onclick="openPage('articles')" class="nav-link">Articles</a>
             <a onclick="openPage('info')" class="nav-link">Info</a>
             <a onclick="openPage('films')" class="nav-link">Films</a>
-            <a onclick="openPage('articles')" class="nav-link">Articles</a>
-            <a onclick="openPage('stories')" class="nav-link">Stories</a>
-            <a onclick="openPage('videos')" class="nav-link">Videos</a>
             <a onclick="openPage('contact')" class="nav-link">Contact</a>
             <a onclick="openPage('about')" class="nav-link">About</a>
         </nav>
@@ -436,31 +434,46 @@
     <main class="main-content" id="contentOverlay">
         
         <button class="close-btn" onclick="closePage()">×</button>
-        
-        <section id="3giiiis" class="content-section">
-            <h2>3giiiis</h2>
-            <div class="about-text" style="text-align: left; max-width: 700px; margin: 0 auto;">
-                <p><strong>TV shows I’ve watched recently:</strong></p>
-                <ul style="list-style: none; padding: 0; line-height: 2.5; font-size: 1.1rem;">
-                    <li>• The Boys</li>
-                    <li>• Palm Royale</li>
-                    <li>• Your Friends and Neighbors</li>
-                    <li>• Widow’s Bay</li>
-                    <li>• Sugar</li>
-                    <li>• For all Mankind</li>
-                    <li>• Abbott Elementary</li>
-                </ul>
-                <p style="font-size: 0.85rem; color: var(--accent-yellow); margin-top: 20px; opacity: 0.7;">Updated: May 11, 2026</p>
-                
-                <hr style="border: 0; border-top: 1px solid #222; margin: 50px 0;">
-                
-                <p><strong>Recently played music:</strong></p>
-                <div class="link-grid">
-                    <a href="https://open.spotify.com/track/0dvKv9g7eveN4YNjHeYw6T?si=faYoJNBXSRK6tIXixGhDgg" target="_blank" class="hollow-btn">Moviestar - Rema & Sofiane Pamart</a>
-                    <a href="https://open.spotify.com/track/2NSsAlLowF4oBBBktsAwM7?si=YmnbU0sbRguochzRrC_aOQ" target="_blank" class="hollow-btn">House Of Cards - Debbie ft. Victor Ray</a>
-                    <a href="https://open.spotify.com/track/5qWYxhd84Dj1uSR3GUtpJD?si=ftA8c3osQ66jojEGryrNUQ" target="_blank" class="hollow-btn">CANADA BREEZE - Omah Lay</a>
-                    <a href="https://music.apple.com/us/album/where-have-you-been/1878239070?i=1878239076" target="_blank" class="hollow-btn">Where Have You Been?</a>
-                </div>
+
+        <section id="videos" class="content-section">
+            <h2>Latest Releases</h2>
+            <div class="youtube-container"><iframe src="https://www.youtube.com/embed/UXau-vJ_N-s" frameborder="0" allowfullscreen></iframe></div>
+            <div class="youtube-container"><iframe src="https://www.youtube.com/embed/DN0jJ09b3b4" frameborder="0" allowfullscreen></iframe></div>
+        </section>
+
+        <!-- Isolated Stories Section -->
+        <section id="stories" class="content-section">
+            <h2>Stories</h2>
+            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">Read my stories and serialized fiction on Wattpad.</p>
+            <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
+                <a href="https://www.wattpad.com/user/dace_pub" target="_blank" class="hollow-btn featured-btn">Read on Wattpad</a>
+            </div>
+        </section>
+
+        <!-- Isolated Articles Section -->
+        <section id="articles" class="content-section">
+            <h2>Dace's Mind</h2>
+            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">A collection of my thoughts, personal stories, and deep dives published on Substack.</p>
+            
+            <div class="project-heading" style="margin-top: 20px;">Featured Publication</div>
+            <div class="link-grid" style="max-width: 500px; margin: 0 auto 30px auto;">
+                <a href="https://open.substack.com/pub/dacesmind/p/i-want-to-disappear-like-frank-ocean?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn featured-btn">I Want to Disappear Like Frank Ocean</a>
+            </div>
+
+            <div class="project-heading">Recent Articles</div>
+            <div class="link-grid">
+                <a href="https://open.substack.com/pub/dacesmind/p/i-lost-my-id-card?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">I Lost My ID Card</a>
+                <a href="https://open.substack.com/pub/dacesmind/p/am-i-even-capable-of-love?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">Am I Even Capable of Love?</a>
+                <a href="https://open.substack.com/pub/dacesmind/p/theres-a-crush-recession-happening?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">There's a Crush Recession Happening</a>
+                <a href="https://open.substack.com/pub/dacesmind/p/my-personal-person?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">My Personal Person</a>
+            </div>
+
+            <div class="substack-embed-wrapper">
+                <iframe src="https://dacesmind.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
+            </div>
+
+            <div class="link-grid" style="margin-top: 40px; border-top: 1px solid #222; padding-top: 30px;">
+                <a href="https://dacesmind.substack.com" target="_blank" class="hollow-btn" style="border-color: var(--accent-yellow); color: var(--accent-yellow);">Visit Substack Publication</a>
             </div>
         </section>
 
@@ -531,48 +544,6 @@
             <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
                 <a href="https://youtube.com/@dacepictures?si=yGL_nDU_uGD1AqnE" target="_blank" class="hollow-btn">Watch Our Films</a>
             </div>
-        </section>
-
-        <!-- Isolated Articles Section -->
-        <section id="articles" class="content-section">
-            <h2>Dace's Mind</h2>
-            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">A collection of my thoughts, personal stories, and deep dives published on Substack.</p>
-            
-            <div class="project-heading" style="margin-top: 20px;">Featured Publication</div>
-            <div class="link-grid" style="max-width: 500px; margin: 0 auto 30px auto;">
-                <a href="https://open.substack.com/pub/dacesmind/p/i-want-to-disappear-like-frank-ocean?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn featured-btn">I Want to Disappear Like Frank Ocean</a>
-            </div>
-
-            <div class="project-heading">Recent Articles</div>
-            <div class="link-grid">
-                <a href="https://open.substack.com/pub/dacesmind/p/i-lost-my-id-card?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">I Lost My ID Card</a>
-                <a href="https://open.substack.com/pub/dacesmind/p/am-i-even-capable-of-love?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">Am I Even Capable of Love?</a>
-                <a href="https://open.substack.com/pub/dacesmind/p/theres-a-crush-recession-happening?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">There's a Crush Recession Happening</a>
-                <a href="https://open.substack.com/pub/dacesmind/p/my-personal-person?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">My Personal Person</a>
-            </div>
-
-            <div class="substack-embed-wrapper">
-                <iframe src="https://dacesmind.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white" frameborder="0" scrolling="no"></iframe>
-            </div>
-
-            <div class="link-grid" style="margin-top: 40px; border-top: 1px solid #222; padding-top: 30px;">
-                <a href="https://dacesmind.substack.com" target="_blank" class="hollow-btn" style="border-color: var(--accent-yellow); color: var(--accent-yellow);">Visit Substack Publication</a>
-            </div>
-        </section>
-
-        <!-- Isolated Stories Section -->
-        <section id="stories" class="content-section">
-            <h2>Stories</h2>
-            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">Read my stories and serialized fiction on Wattpad.</p>
-            <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
-                <a href="https://www.wattpad.com/user/dace_pub" target="_blank" class="hollow-btn featured-btn">Read on Wattpad</a>
-            </div>
-        </section>
-
-        <section id="videos" class="content-section">
-            <h2>Latest Releases</h2>
-            <div class="youtube-container"><iframe src="https://www.youtube.com/embed/UXau-vJ_N-s" frameborder="0" allowfullscreen></iframe></div>
-            <div class="youtube-container"><iframe src="https://www.youtube.com/embed/DN0jJ09b3b4" frameborder="0" allowfullscreen></iframe></div>
         </section>
 
         <section id="contact" class="content-section">
