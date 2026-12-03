@@ -12,7 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -35,7 +35,7 @@
 
         .site-logo {
             position: fixed;
-            top: 30px;
+            top: 28px;
             left: 30px;
             width: 50px; 
             height: auto;
@@ -75,39 +75,44 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
             z-index: 2;
         }
 
+        /* Horizontal Top Navigation */
         .floating-nav {
             position: absolute;
-            left: 30px;
-            top: 45%; 
-            transform: translateY(-50%);
+            top: 38px;
+            left: 110px;
+            right: 40px;
             display: flex;
-            flex-direction: column;
-            gap: 25px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 28px;
             z-index: 10;
         }
 
         .nav-link {
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.9rem; 
+            font-size: 0.85rem; 
             font-weight: 700; 
             text-transform: uppercase;
-            letter-spacing: 3px;
-            transition: all 0.4s ease;
+            letter-spacing: 2.5px;
+            transition: all 0.3s ease;
             text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
             cursor: pointer;
-            opacity: 0.8;
+            opacity: 0.85;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
             color: var(--accent-yellow);
-            transform: translateX(10px);
+            transform: translateY(-3px);
             opacity: 1;
-            letter-spacing: 5px;
+            letter-spacing: 3.5px;
         }
 
         .hero-title-container {
@@ -332,6 +337,7 @@
             color: #fff;
             font-family: inherit;
             font-size: 1rem;
+            box-sizing: border-box;
         }
 
         .submit-btn {
@@ -358,24 +364,41 @@
             letter-spacing: 3px;
         }
 
+        /* Mobile Horizontal Alignment */
         @media (max-width: 768px) {
-            .brand-name { font-size: 3.2rem; }
+            .site-logo { 
+                top: 20px; 
+                left: 18px; 
+                width: 38px; 
+            }
+            .floating-nav {
+                top: 22px;
+                left: 72px;
+                right: 16px;
+                justify-content: flex-start;
+                gap: 10px 14px;
+            }
+            .nav-link { 
+                font-size: 0.68rem; 
+                letter-spacing: 1.5px; 
+            }
+            .brand-name { 
+                font-size: 3.5rem; 
+            }
             .tagline {
-                font-size: 0.68rem;
+                font-size: 0.72rem;
                 letter-spacing: 2px;
                 line-height: 1.5;
             }
             .hero-title-container {
-                margin-top: 90px;
-                padding-left: 118px;
-                padding-right: 14px;
+                margin-top: 110px;
+                padding: 0 20px;
                 max-width: 100%;
                 box-sizing: border-box;
             }
-            .floating-nav { left: 16px; gap: 12px; top: 44%; }
-            .nav-link { font-size: 0.72rem; letter-spacing: 1.5px; }
-            .site-logo { top: 20px; left: 20px; width: 40px; }
-            .main-content { padding-top: 25vh; } 
+            .main-content { 
+                padding-top: 22vh; 
+            } 
         }
     </style>
 
@@ -414,7 +437,7 @@
             <a onclick="openPage('info')" class="nav-link">Info</a>
             <a onclick="openPage('films')" class="nav-link">Films</a>
             <a onclick="openPage('articles')" class="nav-link">Articles</a>
-            <a onclick="openPage('story')" class="nav-link">Story</a>
+            <a onclick="openPage('stories')" class="nav-link">Stories</a>
             <a onclick="openPage('videos')" class="nav-link">Videos</a>
             <a onclick="openPage('contact')" class="nav-link">Contact</a>
             <a onclick="openPage('about')" class="nav-link">About</a>
@@ -559,9 +582,9 @@
             </div>
         </section>
 
-        <!-- Isolated Story Section -->
-        <section id="story" class="content-section">
-            <h2>Story</h2>
+        <!-- Isolated Stories Section -->
+        <section id="stories" class="content-section">
+            <h2>Stories</h2>
             <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">Read my stories and serialized fiction on Wattpad.</p>
             <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
                 <a href="https://www.wattpad.com/user/dace_pub" target="_blank" class="hollow-btn featured-btn">Read on Wattpad</a>
