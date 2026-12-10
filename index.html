@@ -86,7 +86,7 @@
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 25px;
             z-index: 10;
         }
 
@@ -276,6 +276,16 @@
             left: 0;
             width: 100%;
             height: 100%;
+            border: none;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            text-align: center;
         }
 
         .substack-embed-wrapper {
@@ -358,13 +368,6 @@
             letter-spacing: 3px;
         }
 
-        .bandsintown-wrapper {
-            margin: 20px auto;
-            width: 100%;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
         @media (max-width: 768px) {
             .brand-name { font-size: 3.2rem; }
             .tagline {
@@ -379,7 +382,7 @@
                 max-width: 100%;
                 box-sizing: border-box;
             }
-            .floating-nav { left: 16px; gap: 10px; top: 46%; }
+            .floating-nav { left: 16px; gap: 12px; top: 44%; }
             .nav-link { font-size: 0.72rem; letter-spacing: 1.5px; }
             .site-logo { top: 20px; left: 20px; width: 40px; }
             .main-content { padding-top: 25vh; } 
@@ -418,7 +421,6 @@
 
         <nav class="floating-nav">
             <a onclick="openPage('videos')" class="nav-link">Videos</a>
-            <a onclick="openPage('shows')" class="nav-link">Shows</a>
             <a onclick="openPage('stories')" class="nav-link">Stories</a>
             <a onclick="openPage('articles')" class="nav-link">Articles</a>
             <a onclick="openPage('info')" class="nav-link">Info</a>
@@ -445,88 +447,14 @@
 
         <section id="videos" class="content-section">
             <h2>Latest Releases</h2>
+            
+            <div class="video-title">I interviewed my childhood friend (Teaser)</div>
+            <div class="youtube-container" style="border-color: var(--accent-yellow); will-change: transform;">
+                <iframe loading="lazy" src="https://www.canva.com/design/DAHdVyhavkE/DBmC0ug1180gBSYlVLb8nA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            </div>
+
             <div class="youtube-container"><iframe src="https://www.youtube.com/embed/UXau-vJ_N-s" frameborder="0" allowfullscreen></iframe></div>
             <div class="youtube-container"><iframe src="https://www.youtube.com/embed/DN0jJ09b3b4" frameborder="0" allowfullscreen></iframe></div>
-        </section>
-
-        <!-- Shows / Bandsintown Section -->
-        <section id="shows" class="content-section">
-            <h2>Shows & Tour Dates</h2>
-            <div class="bandsintown-wrapper">
-                <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
-                <a class="bit-widget-initializer"
-                    data-artist-name="id_15628561"
-                    data-background-color="rgba(126,211,33,1)"
-                    data-separator-color="rgba(221,221,221,1)"
-                    data-text-color="rgba(187,48,48,1)"
-                    data-font="Helvetica"
-                    data-auto-style="true"
-                    data-button-label-capitalization="uppercase"
-                    data-header-capitalization="uppercase"
-                    data-location-capitalization="uppercase"
-                    data-venue-capitalization="uppercase"
-                    data-local-dates-position="tab"
-                    data-display-lineup="false"
-                    data-display-start-time="false"
-                    data-social-share-icon="false"
-                    data-display-limit="all"
-                    data-date-format="MMM. D, YYYY"
-                    data-date-orientation="horizontal"
-                    data-date-border-color="#4A4A4A"
-                    data-date-border-width="1px"
-                    data-date-capitalization="capitalize"
-                    data-date-border-radius="10px"
-                    data-event-ticket-cta-size="medium"
-                    data-event-ticket-text="TICKETS"
-                    data-event-ticket-icon="false"
-                    data-event-ticket-cta-text-color="rgba(255,255,255,1)"
-                    data-event-ticket-cta-bg-color="rgba(74,74,74,1)"
-                    data-event-ticket-cta-border-color="rgba(74,74,74,1)"
-                    data-event-ticket-cta-border-width="0px"
-                    data-event-ticket-cta-border-radius="2px"
-                    data-sold-out-button-text-color="rgba(255,255,255,1)"
-                    data-sold-out-button-background-color="rgba(74,74,74,1)"
-                    data-sold-out-button-border-color="rgba(74,74,74,1)"
-                    data-sold-out-button-clickable="true"
-                    data-event-rsvp-position="left"
-                    data-event-rsvp-cta-size="medium"
-                    data-event-rsvp-only-show-icon="false"
-                    data-event-rsvp-text="RSVP"
-                    data-event-rsvp-icon="false"
-                    data-event-rsvp-cta-text-color="rgba(74,74,74,1)"
-                    data-event-rsvp-cta-bg-color="rgba(255,255,255,1)"
-                    data-event-rsvp-cta-border-color="rgba(74,74,74,1)"
-                    data-event-rsvp-cta-border-width="1px"
-                    data-event-rsvp-cta-border-radius="2px"
-                    data-follow-section-position="top"
-                    data-follow-section-alignment="center"
-                    data-follow-section-header-text="Get updates on new shows, new music, and more"
-                    data-follow-section-cta-size="medium"
-                    data-follow-section-cta-text="FOLLOW"
-                    data-follow-section-cta-icon="false"
-                    data-follow-section-cta-text-color="rgba(255,255,255,1)"
-                    data-follow-section-cta-bg-color="rgba(74,74,74,1)"
-                    data-follow-section-cta-border-color="rgba(74,74,74,1)"
-                    data-follow-section-cta-border-width="0px"
-                    data-follow-section-cta-border-radius="2px"
-                    data-play-my-city-position="bottom"
-                    data-play-my-city-alignment="center"
-                    data-play-my-city-header-text="Don’t see a show near you?"
-                    data-play-my-city-cta-size="medium"
-                    data-play-my-city-cta-text="REQUEST A SHOW"
-                    data-play-my-city-cta-icon="false"
-                    data-play-my-city-cta-text-color="rgba(255,255,255,1)"
-                    data-play-my-city-cta-bg-color="rgba(74,74,74,1)"
-                    data-play-my-city-cta-border-color="rgba(74,74,74,1)"
-                    data-play-my-city-cta-border-width="0px"
-                    data-play-my-city-cta-border-radius="2px"
-                    data-language="en"
-                    data-layout-breakpoint="900"
-                    data-app-id="82e1b82a3d40bad92c42c93496a435a3"
-                    data-bit-logo-position="bottomRight"
-                    data-bit-logo-color="rgba(187,48,48,1)"
-                ></a>
-            </div>
         </section>
 
         <!-- Isolated Stories Section -->
