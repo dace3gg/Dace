@@ -20,6 +20,8 @@
             --text-main: #ffffff;
             --text-muted: #cccccc;
             --accent-yellow: #FFCC00;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.16);
         }
 
         body, html {
@@ -76,7 +78,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.65));
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72));
             z-index: 2;
         }
 
@@ -87,7 +89,7 @@
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            gap: 20px;
             z-index: 10;
         }
 
@@ -101,7 +103,7 @@
             transition: all 0.4s ease;
             text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
             cursor: pointer;
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .nav-link:hover {
@@ -111,7 +113,6 @@
             letter-spacing: 5px;
         }
 
-        /* Moved circled selection up a bit */
         .hero-title-container {
             text-align: center;
             z-index: 5;
@@ -160,14 +161,73 @@
             filter: drop-shadow(0 5px 15px rgba(255, 204, 0, 0.4));
         }
 
-        /* Scrollable Dace Ocean section below the hero */
+        /* Glassy scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            transform: translateX(-50%) translateY(-3px);
+            border-color: var(--accent-yellow);
+            background: rgba(255, 204, 0, 0.12);
+        }
+
+        .scroll-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-yellow);
+        }
+
+        .scroll-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .scroll-arrow {
+            font-size: 0.9rem;
+            line-height: 1;
+            animation: floatArrow 1.8s ease-in-out infinite;
+        }
+
+        @keyframes floatArrow {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(4px); opacity: 1; }
+        }
+
+        /* Scrollable glassy Dace Ocean section below the hero */
         .ocean-section {
             position: relative;
             z-index: 2;
             max-width: 900px;
-            margin: 0 auto;
-            padding: 90px 20px 60px 20px;
-            border-top: 1px solid #1f1f1f;
+            margin: 70px auto 0 auto;
+            padding: 48px 28px 52px 28px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
         }
 
         .ocean-section h2 {
@@ -176,6 +236,7 @@
             text-transform: uppercase;
             letter-spacing: 4px;
             color: var(--accent-yellow);
+            margin-top: 0;
             margin-bottom: 14px;
             text-align: center;
         }
@@ -184,15 +245,16 @@
             color: var(--text-muted);
             text-align: center;
             font-size: 1.05rem;
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
 
         .spotify-embed-wrap {
             max-width: 720px;
-            margin: 0 auto 35px auto;
-            border-radius: 12px;
+            margin: 0 auto 32px auto;
+            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #262626;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(0, 0, 0, 0.45);
         }
 
         .main-content {
@@ -300,7 +362,7 @@
 
         .featured-btn {
             border: 1px solid var(--accent-yellow) !important;
-            background-color: rgba(255, 204, 0, 0.03);
+            background: rgba(255, 204, 0, 0.1) !important;
         }
 
         .youtube-container {
@@ -345,19 +407,23 @@
         .link-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
+            gap: 16px;
             margin-top: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 12px;
         }
 
         .hollow-btn {
             display: block;
             padding: 18px;
             text-align: center;
-            border: 1px solid #444;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             transition: all 0.3s ease;
@@ -368,6 +434,16 @@
             color: var(--bg-color);
             border-color: var(--text-main);
             transform: translateY(-3px);
+        }
+
+        .glass-card {
+            padding: 28px;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            margin-bottom: 32px;
         }
 
         .secure-form {
@@ -427,10 +503,12 @@
                 max-width: 100%;
                 box-sizing: border-box;
             }
-            .floating-nav { left: 16px; gap: 12px; top: 44%; }
+            .floating-nav { left: 16px; gap: 11px; top: 44%; }
             .nav-link { font-size: 0.72rem; letter-spacing: 1.5px; }
             .site-logo { top: 20px; left: 20px; width: 40px; }
-            .main-content { padding-top: 25vh; } 
+            .main-content { padding-top: 25vh; }
+            .ocean-section { margin: 40px 14px 0 14px; padding: 34px 18px; }
+            .scroll-indicator { bottom: 18px; padding: 8px 16px; }
         }
     </style>
 
@@ -471,6 +549,7 @@
 
         <nav class="floating-nav">
             <a onclick="openPage('videos')" class="nav-link">Videos</a>
+            <a onclick="openPage('music')" class="nav-link">Music</a>
             <a onclick="openPage('stories')" class="nav-link">Stories</a>
             <a onclick="openPage('articles')" class="nav-link">Articles</a>
             <a onclick="openPage('info')" class="nav-link">Info</a>
@@ -489,6 +568,12 @@
                 </a>
             </div>
         </div>
+
+        <a href="#dace-ocean" class="scroll-indicator" aria-label="Scroll down to Dace Ocean music section">
+            <span class="scroll-label">Scroll</span>
+            <span class="scroll-hint">Scroll down for Dace Ocean</span>
+            <span class="scroll-arrow">↓</span>
+        </a>
     </section>
 
     <section id="dace-ocean" class="ocean-section">
@@ -511,7 +596,6 @@
         <div class="link-grid">
             <a href="https://open.spotify.com/artist/3cb3hVQdRRggn5wHp5b94i?si=l800UfsRQkqVjoMGX0BISg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="hollow-btn featured-btn">Spotify</a>
             <a href="https://music.apple.com/us/artist/dace-ocean/6775626261" target="_blank" rel="noopener noreferrer" class="hollow-btn">Apple Music</a>
-            <a href="https://audiomack.com/dace-ocean" target="_blank" rel="noopener noreferrer" class="hollow-btn">Audiomack</a>
             <a href="https://youtube.com/@daceocean" target="_blank" rel="noopener noreferrer" class="hollow-btn">Main YouTube Channel</a>
             <a href="https://youtube.com/channel/UCdGuDYVqrVLuyNPr-aiyLzA?si=gCay_pMQNMaCoxH3" target="_blank" rel="noopener noreferrer" class="hollow-btn">YouTube Topic Channel</a>
         </div>
@@ -533,6 +617,32 @@
 
             <div class="youtube-container"><iframe src="https://www.youtube.com/embed/UXau-vJ_N-s" frameborder="0" allowfullscreen></iframe></div>
             <div class="youtube-container"><iframe src="https://www.youtube.com/embed/DN0jJ09b3b4" frameborder="0" allowfullscreen></iframe></div>
+        </section>
+
+        <!-- Music Section right under Videos -->
+        <section id="music" class="content-section">
+            <h2>Music — Dace Ocean</h2>
+            <div class="glass-card">
+                <p class="about-text" style="margin-top: 0; margin-bottom: 24px;">Spoken-word and audio releases by Dace Ocean.</p>
+                <div class="spotify-embed-wrap">
+                    <iframe
+                        style="border-radius:12px"
+                        src="https://open.spotify.com/embed/artist/3cb3hVQdRRggn5wHp5b94i?utm_source=generator&theme=0"
+                        width="100%"
+                        height="352"
+                        frameBorder="0"
+                        allowfullscreen=""
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="link-grid">
+                    <a href="https://open.spotify.com/artist/3cb3hVQdRRggn5wHp5b94i?si=l800UfsRQkqVjoMGX0BISg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="hollow-btn featured-btn">Spotify</a>
+                    <a href="https://music.apple.com/us/artist/dace-ocean/6775626261" target="_blank" rel="noopener noreferrer" class="hollow-btn">Apple Music</a>
+                    <a href="https://youtube.com/@daceocean" target="_blank" rel="noopener noreferrer" class="hollow-btn">Main YouTube Channel</a>
+                    <a href="https://youtube.com/channel/UCdGuDYVqrVLuyNPr-aiyLzA?si=gCay_pMQNMaCoxH3" target="_blank" rel="noopener noreferrer" class="hollow-btn">YouTube Topic Channel</a>
+                </div>
+            </div>
         </section>
 
         <section id="stories" class="content-section">
