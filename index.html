@@ -12,7 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -30,7 +30,8 @@
             font-family: 'Outfit', sans-serif; 
             font-weight: 300; 
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         .site-logo {
@@ -75,7 +76,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.65));
             z-index: 2;
         }
 
@@ -110,10 +111,11 @@
             letter-spacing: 5px;
         }
 
+        /* Moved circled selection up a bit */
         .hero-title-container {
             text-align: center;
             z-index: 5;
-            margin-top: 80px; 
+            margin-top: -10px;
         }
 
         .brand-name {
@@ -130,7 +132,7 @@
         .tagline {
             font-size: 1.1rem;
             color: var(--accent-yellow);
-            margin-top: 20px;
+            margin-top: 16px;
             text-transform: uppercase;
             letter-spacing: 6px;
             font-weight: 700; 
@@ -138,7 +140,7 @@
         }
 
         .landing-socials {
-            margin-top: 40px;
+            margin-top: 28px;
             display: flex;
             justify-content: center;
             gap: 25px;
@@ -156,6 +158,41 @@
         .landing-social-icon:hover {
             transform: translateY(-5px) scale(1.2);
             filter: drop-shadow(0 5px 15px rgba(255, 204, 0, 0.4));
+        }
+
+        /* Scrollable Dace Ocean section below the hero */
+        .ocean-section {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 90px 20px 60px 20px;
+            border-top: 1px solid #1f1f1f;
+        }
+
+        .ocean-section h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-yellow);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .ocean-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+        }
+
+        .spotify-embed-wrap {
+            max-width: 720px;
+            margin: 0 auto 35px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #262626;
         }
 
         .main-content {
@@ -235,6 +272,13 @@
             grid-template-columns: 1fr 1fr;
             gap: 20px;
             margin-top: 20px;
+        }
+
+        .about-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
         }
 
         .about-text {
@@ -342,6 +386,7 @@
             color: #fff;
             font-family: inherit;
             font-size: 1rem;
+            box-sizing: border-box;
         }
 
         .submit-btn {
@@ -363,7 +408,7 @@
         .site-footer {
             text-align: center;
             padding: 60px 20px;
-            color: #444;
+            color: #666;
             font-size: 0.8rem;
             letter-spacing: 3px;
         }
@@ -376,7 +421,7 @@
                 line-height: 1.5;
             }
             .hero-title-container {
-                margin-top: 90px;
+                margin-top: 10px;
                 padding-left: 118px;
                 padding-right: 14px;
                 max-width: 100%;
@@ -394,13 +439,18 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Joseph Kwabena Djaba",
-      "alternateName": "Dace3g",
+      "alternateName": ["Dace3g", "Dace Ocean"],
       "image": "https://i.postimg.cc/J4dwwQYJ/IMG-0059.png",
-      "jobTitle": "Writer, Indie Filmmaker, Podcaster, StoryTeller",
+      "jobTitle": "Writer, Indie Filmmaker, Spoken-Word Artist, Storyteller",
       "url": "https://dace3g.space",
       "sameAs": [
         "https://youtube.com/@dace3g",
         "https://youtube.com/@dacepictures",
+        "https://youtube.com/@daceocean",
+        "https://youtube.com/channel/UCdGuDYVqrVLuyNPr-aiyLzA",
+        "https://open.spotify.com/artist/3cb3hVQdRRggn5wHp5b94i",
+        "https://music.apple.com/us/artist/dace-ocean/6775626261",
+        "https://audiomack.com/dace-ocean",
         "https://dacesmind.substack.com",
         "https://www.wattpad.com/user/dace_pub",
         "https://x.com/Dace3g",
@@ -434,12 +484,40 @@
             <div class="tagline">(Writer, Indie Filmmaker, StoryTeller)</div>
             
             <div class="landing-socials">
-                <a href="https://youtube.com/@dace3g" target="_blank">
+                <a href="https://youtube.com/@dace3g" target="_blank" rel="noopener noreferrer">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3clOCToyNmWPhR9WhT4SZzzJrpSasZpAPwMOrIA_I4w&s=10" alt="YouTube" class="landing-social-icon">
                 </a>
             </div>
         </div>
     </section>
+
+    <section id="dace-ocean" class="ocean-section">
+        <h2>Dace Ocean</h2>
+        <p class="ocean-subtitle">Listen to spoken-word and audio releases on Spotify and across streaming platforms.</p>
+
+        <div class="spotify-embed-wrap">
+            <iframe
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/artist/3cb3hVQdRRggn5wHp5b94i?utm_source=generator&theme=0"
+                width="100%"
+                height="352"
+                frameBorder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="link-grid">
+            <a href="https://open.spotify.com/artist/3cb3hVQdRRggn5wHp5b94i?si=l800UfsRQkqVjoMGX0BISg&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="hollow-btn featured-btn">Spotify</a>
+            <a href="https://music.apple.com/us/artist/dace-ocean/6775626261" target="_blank" rel="noopener noreferrer" class="hollow-btn">Apple Music</a>
+            <a href="https://audiomack.com/dace-ocean" target="_blank" rel="noopener noreferrer" class="hollow-btn">Audiomack</a>
+            <a href="https://youtube.com/@daceocean" target="_blank" rel="noopener noreferrer" class="hollow-btn">Main YouTube Channel</a>
+            <a href="https://youtube.com/channel/UCdGuDYVqrVLuyNPr-aiyLzA?si=gCay_pMQNMaCoxH3" target="_blank" rel="noopener noreferrer" class="hollow-btn">YouTube Topic Channel</a>
+        </div>
+    </section>
+
+    <footer class="site-footer">©️ Dace3g 2026</footer>
 
     <main class="main-content" id="contentOverlay">
         
@@ -457,7 +535,6 @@
             <div class="youtube-container"><iframe src="https://www.youtube.com/embed/DN0jJ09b3b4" frameborder="0" allowfullscreen></iframe></div>
         </section>
 
-        <!-- Isolated Stories Section -->
         <section id="stories" class="content-section">
             <h2>Stories</h2>
             <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">Read my stories and serialized fiction on Wattpad.</p>
@@ -466,7 +543,6 @@
             </div>
         </section>
 
-        <!-- Isolated Articles Section -->
         <section id="articles" class="content-section">
             <h2>Dace's Mind</h2>
             <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">A collection of my thoughts, personal stories, and deep dives published on Substack.</p>
@@ -510,10 +586,8 @@
                 <a href="#" class="hollow-btn">Apple Podcasts</a>
             </div>
 
-            <!-- Podcasts Section -->
             <div style="margin-top: 40px; border-top: 1px solid #222; padding-top: 30px;">
                 
-                <!-- JDEPOD -->
                 <div class="project-heading">JDEPOD (The Joseph Djaba Experience)</div>
                 <img src="https://i.postimg.cc/zX10kqd2/Jdepod.png" alt="JDEPOD Cover Art" class="podcast-cover">
                 <div class="link-grid">
@@ -524,7 +598,6 @@
                     <a href="https://www.audible.co.uk/podcast/The-Joseph-Djaba-Experience-JDEPOD/B0F693LDP2?source_code=ASSGB149080119000H&share_location=pdp" target="_blank" class="hollow-btn">Audible</a>
                 </div>
 
-                <!-- Killers and Thieves -->
                 <div class="project-heading">Killers and Thieves</div>
                 <img src="https://i.postimg.cc/ydZyFGc0/Killers-and-Theives.jpg" alt="Killers and Thieves Cover Art" class="podcast-cover">
                 <div class="link-grid">
@@ -535,7 +608,6 @@
                     <a href="https://overcast.fm/+ABVRbJGrQmM" target="_blank" class="hollow-btn">Overcast</a>
                 </div>
 
-                <!-- Joey $hits on the World -->
                 <div class="project-heading">Joey $hits on the World</div>
                 <img src="https://i.postimg.cc/YCCNX0QQ/Joey-hits-on-the-world.jpg" alt="Joey $hits on the World Cover Art" class="podcast-cover">
                 <div class="link-grid">
@@ -546,17 +618,15 @@
                 </div>
             </div>
 
-            <!-- Professional Profiles Network -->
             <div class="link-grid" style="margin-top: 60px; border-top: 1px solid #222; padding-top: 30px;">
                  <a href="https://www.imdb.com/name/nm18385150/" target="_blank" class="hollow-btn">IMDb Profile</a>
             </div>
         </section>
 
-        <!-- Isolated Films Section -->
         <section id="films" class="content-section">
             <h2>Dace Pictures</h2>
             <img src="https://i.postimg.cc/rpKwYXhr/Dace_Pictures_main.png" alt="Dace Pictures Main Logo" class="series-cover" style="max-width: 380px;">
-            <p class="about-text" style="font-size: 1.2rem; margin-top: 30px; margin-bottom: 25px;">The cinematic production arm handling individual film releases under **Joseph Djaba Productions**.</p>
+            <p class="about-text" style="font-size: 1.2rem; margin-top: 30px; margin-bottom: 25px;">The cinematic production arm handling individual film releases under <strong>Joseph Djaba Productions</strong>.</p>
             <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
                 <a href="https://youtube.com/@dacepictures?si=yGL_nDU_uGD1AqnE" target="_blank" class="hollow-btn">Watch Our Films</a>
             </div>
@@ -577,7 +647,7 @@
             <div class="about-container">
                 <img src="https://i.postimg.cc/NfdJ9f1R/IMG-0628.jpg" alt="About" class="about-img" style="max-width: 350px;">
                 <div class="about-text">
-                    <p>Dace is a Ghanaian writer, actor, indie filmmaker, and storyteller. He is the founder of Dace Pictures under Joseph Djaba Productions and the creator and host of JDEPOD (The Joseph Djaba Experience), Killers and Thieves, Joey $hits on the World, and the series Unstable. He is also the co-founder of Four Chambers Media on YouTube and co-host of its show, the Chamber Mode Podcast.</p>
+                    <p>Joseph Kwabena Djaba, professionally known as Dace, is a Ghanaian writer, indie filmmaker, and storyteller, as well as the spoken-word artist behind Dace Ocean. He is the founder of Joseph Djaba Productions and Dace Pictures, and the creator of JDEPOD (The Joseph Djaba Experience), Killers and Thieves, and Unstable with Dace. He is also the co-founder of Four Chambers Media and co-host of the Chamber Mode Podcast.</p>
                 </div>
             </div>
         </section>
