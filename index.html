@@ -54,7 +54,6 @@
             transform: scale(1.15) rotate(5deg);
         }
 
-        /* Glassified Hero Image Layer */
         .hero {
             position: relative;
             width: 100vw;
@@ -67,7 +66,6 @@
             align-items: center;
             justify-content: center;
             z-index: 1;
-            overflow: hidden;
         }
 
         @media (min-width: 1024px) {
@@ -77,46 +75,13 @@
             }
         }
 
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            backdrop-filter: blur(5px) saturate(125%) contrast(106%);
-            -webkit-backdrop-filter: blur(5px) saturate(125%) contrast(106%);
-            background:
-                radial-gradient(circle at 65% 28%, rgba(255, 243, 176, 0.14), transparent 48%),
-                linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.25) 100%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            top: -20%;
-            left: -65%;
-            width: 45%;
-            height: 140%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 235, 0.14), transparent);
-            transform: skewX(-20deg);
-            animation: heroGlassSweep 9s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        @keyframes heroGlassSweep {
-            0%, 68% { left: -65%; opacity: 0; }
-            78% { opacity: 1; }
-            100% { left: 135%; opacity: 0; }
-        }
-
         .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.22), rgba(0,0,0,0.74));
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.72));
             z-index: 2;
         }
 
@@ -166,60 +131,6 @@
             text-align: center;
             z-index: 5;
             margin-top: -10px;
-        }
-
-        /* Shared Glassy Animated Text Helpers */
-        .glass-text {
-            position: relative;
-            display: inline-block;
-            background: linear-gradient(120deg, #ffffff 0%, #fff3b0 38%, rgba(255, 255, 255, 0.72) 52%, #ffcc00 100%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
-            animation: textGlassShine 6.5s ease-in-out infinite;
-        }
-
-        .glass-text-gold {
-            position: relative;
-            display: inline-block;
-            background: linear-gradient(120deg, #fff3b0 0%, #ffcc00 42%, #ffffff 55%, #ffe680 100%);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.72));
-            animation: textGlassShine 7s ease-in-out infinite;
-        }
-
-        .glass-text-pill {
-            display: inline-block;
-            padding: 8px 18px;
-            border-radius: 14px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 243, 176, 0.05));
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-        }
-
-        @keyframes textGlassShine {
-            0%, 100% { background-position: 0% center; }
-            50% { background-position: 100% center; }
-        }
-
-        @keyframes textRevealUp {
-            0% {
-                opacity: 0;
-                transform: translateY(18px) scale(0.97);
-                filter: blur(6px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
         }
 
         /* Animated glassy Welcome badge */
@@ -290,25 +201,21 @@
             font-family: 'Playfair Display', serif; 
             font-size: 6.5rem; 
             font-weight: 700; 
+            color: var(--text-main);
             margin: 0;
             line-height: 1;
             letter-spacing: -2px;
-            animation: textRevealUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both, textGlassShine 6.5s ease-in-out 1s infinite;
+            text-shadow: 4px 4px 15px rgba(0,0,0,0.6);
         }
 
         .tagline {
             font-size: 1.1rem;
+            color: var(--accent-yellow);
             margin-top: 16px;
             text-transform: uppercase;
             letter-spacing: 6px;
             font-weight: 700; 
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: rgba(255, 243, 176, 0.08);
-            border: 1px solid rgba(255, 243, 176, 0.24);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            animation: textRevealUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
         }
 
         .landing-socials {
@@ -316,7 +223,6 @@
             display: flex;
             justify-content: center;
             gap: 25px;
-            animation: textRevealUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
         }
 
         .landing-social-icon {
@@ -407,12 +313,14 @@
             font-weight: 400;
             text-transform: uppercase;
             letter-spacing: 4px;
+            color: var(--accent-yellow);
             margin-top: 0;
             margin-bottom: 14px;
             text-align: center;
         }
 
         .ocean-subtitle {
+            color: var(--text-muted);
             text-align: center;
             font-size: 1.05rem;
             margin-bottom: 32px;
@@ -476,6 +384,7 @@
             font-weight: 400; 
             text-transform: uppercase;
             letter-spacing: 4px;
+            color: var(--accent-yellow);
             margin-bottom: 40px;
             text-align: center;
         }
@@ -523,6 +432,7 @@
             font-size: 1.4rem;
             text-transform: uppercase;
             letter-spacing: 2px;
+            color: var(--accent-yellow);
             margin-top: 50px;
             margin-bottom: 5px;
             text-align: center;
@@ -557,6 +467,7 @@
             font-size: 1.1rem;
             text-transform: uppercase;
             letter-spacing: 2px;
+            color: var(--text-main);
             margin-bottom: 12px;
             text-align: center;
         }
@@ -654,6 +565,7 @@
         .site-footer {
             text-align: center;
             padding: 60px 20px;
+            color: #666;
             font-size: 0.8rem;
             letter-spacing: 3px;
         }
@@ -698,14 +610,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .hero::after,
             .welcome-badge,
             .welcome-badge::before,
-            .brand-name,
-            .tagline,
-            .landing-socials,
-            .glass-text,
-            .glass-text-gold,
             .scroll-arrow {
                 animation: none;
             }
@@ -760,8 +666,8 @@
 
         <div class="hero-title-container">
             <div class="welcome-badge" aria-label="Welcome">Welcome</div>
-            <h1 class="brand-name glass-text">Dace</h1>
-            <div class="tagline glass-text-gold">(Writer, Indie Filmmaker, StoryTeller)</div>
+            <h1 class="brand-name">Dace</h1>
+            <div class="tagline">(Writer, Indie Filmmaker, StoryTeller)</div>
             
             <div class="landing-socials">
                 <a href="https://youtube.com/@dace3g" target="_blank" rel="noopener noreferrer">
@@ -771,15 +677,15 @@
         </div>
 
         <a href="#dace-ocean" class="scroll-indicator" aria-label="Scroll down to Dace Ocean music section">
-            <span class="scroll-label glass-text-gold">Scroll</span>
-            <span class="scroll-hint glass-text">Scroll down for Dace Ocean</span>
-            <span class="scroll-arrow glass-text-gold">↓</span>
+            <span class="scroll-label">Scroll</span>
+            <span class="scroll-hint">Scroll down for Dace Ocean</span>
+            <span class="scroll-arrow">↓</span>
         </a>
     </section>
 
     <section id="dace-ocean" class="ocean-section">
-        <h2 class="glass-text-gold">Dace Ocean</h2>
-        <p class="ocean-subtitle"><span class="glass-text-pill glass-text">Listen to spoken-word and audio releases on Spotify and across streaming platforms.</span></p>
+        <h2>Dace Ocean</h2>
+        <p class="ocean-subtitle">Listen to spoken-word and audio releases on Spotify and across streaming platforms.</p>
 
         <div class="spotify-embed-wrap">
             <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/3cb3hVQdRRggn5wHp5b94i?utm_source=generator&si=ff0b6d5204ae45ae" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -793,16 +699,16 @@
         </div>
     </section>
 
-    <footer class="site-footer"><span class="glass-text-pill glass-text">©️ Dace3g 2026</span></footer>
+    <footer class="site-footer">©️ Dace3g 2026</footer>
 
     <main class="main-content" id="contentOverlay">
         
         <button class="close-btn" onclick="closePage()">×</button>
 
         <section id="videos" class="content-section">
-            <h2 class="glass-text-gold">Latest Releases</h2>
+            <h2>Latest Releases</h2>
             
-            <div class="video-title"><span class="glass-text-pill glass-text">I interviewed my childhood friend (Teaser)</span></div>
+            <div class="video-title">I interviewed my childhood friend (Teaser)</div>
             <div class="youtube-container" style="border-color: var(--accent-yellow); will-change: transform;">
                 <iframe loading="lazy" src="https://www.canva.com/design/DAHdVyhavkE/DBmC0ug1180gBSYlVLb8nA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
             </div>
@@ -813,9 +719,9 @@
 
         <!-- Music Section right under Videos -->
         <section id="music" class="content-section">
-            <h2 class="glass-text-gold">Music — Dace Ocean</h2>
+            <h2>Music — Dace Ocean</h2>
             <div class="glass-card">
-                <p class="about-text" style="margin-top: 0; margin-bottom: 24px;"><span class="glass-text">Spoken-word and audio releases by Dace Ocean.</span></p>
+                <p class="about-text" style="margin-top: 0; margin-bottom: 24px;">Spoken-word and audio releases by Dace Ocean.</p>
                 <div class="spotify-embed-wrap">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/3cb3hVQdRRggn5wHp5b94i?utm_source=generator&si=ff0b6d5204ae45ae" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
@@ -829,23 +735,23 @@
         </section>
 
         <section id="stories" class="content-section">
-            <h2 class="glass-text-gold">Stories</h2>
-            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;"><span class="glass-text-pill glass-text">Read my stories and serialized fiction on Wattpad.</span></p>
+            <h2>Stories</h2>
+            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">Read my stories and serialized fiction on Wattpad.</p>
             <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
                 <a href="https://www.wattpad.com/user/dace_pub" target="_blank" class="hollow-btn featured-btn">Read on Wattpad</a>
             </div>
         </section>
 
         <section id="articles" class="content-section">
-            <h2 class="glass-text-gold">Dace's Mind</h2>
-            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;"><span class="glass-text-pill glass-text">A collection of my thoughts, personal stories, and deep dives published on Substack.</span></p>
+            <h2>Dace's Mind</h2>
+            <p class="about-text" style="font-size: 1.2rem; margin-bottom: 30px;">A collection of my thoughts, personal stories, and deep dives published on Substack.</p>
             
-            <div class="project-heading glass-text-gold" style="margin-top: 20px;">Featured Publication</div>
+            <div class="project-heading" style="margin-top: 20px;">Featured Publication</div>
             <div class="link-grid" style="max-width: 500px; margin: 0 auto 30px auto;">
                 <a href="https://open.substack.com/pub/dacesmind/p/i-want-to-disappear-like-frank-ocean?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn featured-btn">I Want to Disappear Like Frank Ocean</a>
             </div>
 
-            <div class="project-heading glass-text-gold">Recent Articles</div>
+            <div class="project-heading">Recent Articles</div>
             <div class="link-grid">
                 <a href="https://open.substack.com/pub/dacesmind/p/i-lost-my-id-card?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">I Lost My ID Card</a>
                 <a href="https://open.substack.com/pub/dacesmind/p/am-i-even-capable-of-love?r=695i8i&utm_campaign=post&utm_medium=web" target="_blank" class="hollow-btn">Am I Even Capable of Love?</a>
@@ -863,7 +769,7 @@
         </section>
 
         <section id="info" class="content-section">
-            <h2 class="glass-text-gold">Info & Projects</h2>
+            <h2>Info & Projects</h2>
             <div style="max-width: 500px; margin: 0 auto;">
                 <img src="https://i.postimg.cc/Y2nYQ4yJ/Add-a-heading.png" alt="Unstable" class="series-cover">
                 <div class="gallery-grid">
@@ -872,7 +778,7 @@
                 </div>
             </div>
             
-            <p class="about-text" style="margin-top: 40px;"><span class="glass-text-pill glass-text">Stream <strong class="glass-text-gold">Unstable with Dace</strong>:</span></p>
+            <p class="about-text" style="margin-top: 40px;">Stream <strong>Unstable with Dace</strong>:</p>
             <div class="link-grid">
                 <a href="https://youtube.com/playlist?list=PLWVHO4NspRdvPp0flvd5TduBdq6nizYOI" target="_blank" class="hollow-btn">YouTube</a>
                 <a href="#" class="hollow-btn">Spotify</a>
@@ -881,7 +787,7 @@
 
             <div style="margin-top: 40px; border-top: 1px solid #222; padding-top: 30px;">
                 
-                <div class="project-heading glass-text-gold">JDEPOD (The Joseph Djaba Experience)</div>
+                <div class="project-heading">JDEPOD (The Joseph Djaba Experience)</div>
                 <img src="https://i.postimg.cc/zX10kqd2/Jdepod.png" alt="JDEPOD Cover Art" class="podcast-cover">
                 <div class="link-grid">
                     <a href="https://open.spotify.com/show/4ubcQWl7ffA2CCmWITDY12" target="_blank" class="hollow-btn">Spotify</a>
@@ -891,7 +797,7 @@
                     <a href="https://www.audible.co.uk/podcast/The-Joseph-Djaba-Experience-JDEPOD/B0F693LDP2?source_code=ASSGB149080119000H&share_location=pdp" target="_blank" class="hollow-btn">Audible</a>
                 </div>
 
-                <div class="project-heading glass-text-gold">Killers and Thieves</div>
+                <div class="project-heading">Killers and Thieves</div>
                 <img src="https://i.postimg.cc/ydZyFGc0/Killers-and-Theives.jpg" alt="Killers and Thieves Cover Art" class="podcast-cover">
                 <div class="link-grid">
                     <a href="https://open.spotify.com/show/3WPLeK6uB9KYayy5mfE2EY" target="_blank" class="hollow-btn">Spotify</a>
@@ -901,7 +807,7 @@
                     <a href="https://overcast.fm/+ABVRbJGrQmM" target="_blank" class="hollow-btn">Overcast</a>
                 </div>
 
-                <div class="project-heading glass-text-gold">Joey $hits on the World</div>
+                <div class="project-heading">Joey $hits on the World</div>
                 <img src="https://i.postimg.cc/YCCNX0QQ/Joey-hits-on-the-world.jpg" alt="Joey $hits on the World Cover Art" class="podcast-cover">
                 <div class="link-grid">
                     <a href="https://open.spotify.com/show/3Jz9QCmBiIuMmFFMx7YWh" target="_blank" class="hollow-btn">Spotify</a>
@@ -917,16 +823,16 @@
         </section>
 
         <section id="films" class="content-section">
-            <h2 class="glass-text-gold">Dace Pictures</h2>
+            <h2>Dace Pictures</h2>
             <img src="https://i.postimg.cc/rpKwYXhr/Dace_Pictures_main.png" alt="Dace Pictures Main Logo" class="series-cover" style="max-width: 380px;">
-            <p class="about-text" style="font-size: 1.2rem; margin-top: 30px; margin-bottom: 25px;"><span class="glass-text-pill glass-text">The cinematic production arm handling individual film releases under <strong class="glass-text-gold">Joseph Djaba Productions</strong>.</span></p>
+            <p class="about-text" style="font-size: 1.2rem; margin-top: 30px; margin-bottom: 25px;">The cinematic production arm handling individual film releases under <strong>Joseph Djaba Productions</strong>.</p>
             <div class="link-grid" style="max-width: 400px; margin: 0 auto;">
                 <a href="https://youtube.com/@dacepictures?si=yGL_nDU_uGD1AqnE" target="_blank" class="hollow-btn">Watch Our Films</a>
             </div>
         </section>
 
         <section id="contact" class="content-section">
-            <h2 class="glass-text-gold">Contact</h2>
+            <h2>Contact</h2>
             <form class="secure-form" action="https://formspree.io/f/mnjwlgbq" method="POST">
                 <input type="text" name="name" placeholder="Full Name" required>
                 <input type="email" name="_replyto" placeholder="Email Address" required>
@@ -936,16 +842,16 @@
         </section>
 
         <section id="about" class="content-section">
-            <h2 class="glass-text-gold">About</h2>
+            <h2>About</h2>
             <div class="about-container">
                 <img src="https://i.postimg.cc/NfdJ9f1R/IMG-0628.jpg" alt="About" class="about-img" style="max-width: 350px;">
-                <div class="about-text glass-card">
-                    <p style="margin: 0;"><span class="glass-text">Joseph Kwabena Djaba, professionally known as Dace, is a Ghanaian writer, indie filmmaker, and storyteller, as well as the spoken-word artist behind Dace Ocean. He is the founder of Joseph Djaba Productions and Dace Pictures, and the creator of JDEPOD (The Joseph Djaba Experience), Killers and Thieves, and Unstable with Dace. He is also the co-founder of Four Chambers Media and co-host of the Chamber Mode Podcast.</span></p>
+                <div class="about-text">
+                    <p>Joseph Kwabena Djaba, professionally known as Dace, is a Ghanaian writer, indie filmmaker, and storyteller, as well as the spoken-word artist behind Dace Ocean. He is the founder of Joseph Djaba Productions and Dace Pictures, and the creator of JDEPOD (The Joseph Djaba Experience), Killers and Thieves, and Unstable with Dace. He is also the co-founder of Four Chambers Media and co-host of the Chamber Mode Podcast.</p>
                 </div>
             </div>
         </section>
 
-        <footer class="site-footer"><span class="glass-text-pill glass-text">©️ Dace3g 2026</span></footer>
+        <footer class="site-footer">©️ Dace3g 2026</footer>
     </main>
 
     <script>
